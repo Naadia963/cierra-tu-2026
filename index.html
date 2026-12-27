@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Cierra tu año</title>
+<meta name="claude:search" content="Ritual digital para cerrar el año. Escribes tres cosas que agradeces, tres que sueltas y tres que llamas; lo que sueltas se vuelve ceniza y lo que llamas sube como estrellas. Fondo negro, letra blanca y vela roja, con la firma Skandra.">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Karla:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{box-sizing:border-box;color-scheme:dark;--noche:#000;--velo:#161616;--luz:#fff;--oro:#fff;--brasa:#d3121b;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*{box-sizing:inherit}
+body{margin:0;background:var(--noche);color:var(--luz);font:400 17px/1.5 Karla,system-ui,sans-serif;text-align:center}
+main{max-width:30rem;margin:auto;padding:3rem 1.25rem}
+h1,h2{font-family:'Cormorant Garamond',Georgia,serif;font-weight:600;line-height:1.1;margin:0 0 .6rem}
+h1{font-size:3rem}h2{font-size:2.3rem}h3{color:var(--oro);margin:1.6rem 0 .3rem;font:600 1.4rem 'Cormorant Garamond',Georgia,serif}
+input{display:block;width:100%;margin:.7rem 0;padding:.85rem 1rem;background:var(--velo);color:var(--luz);border:1px solid transparent;border-radius:10px;font:inherit}
+input:focus,button:focus-visible{outline:2px solid var(--oro)}
+button{margin-top:1.2rem;padding:.85rem 1.8rem;border:0;border-radius:99px;background:#c20f18;color:#fff;font:600 1rem Karla,system-ui,sans-serif;cursor:pointer}
+button:disabled{opacity:.5}
+ul{list-style:none;padding:0;margin:0}
+.vela{width:14px;height:26px;margin:0 auto 1.5rem;background:var(--oro);border-radius:50% 50% 50% 50%/65% 65% 35% 35%;box-shadow:0 0 30px 10px #d3121b66}
+.palabra{font:500 1.6rem 'Cormorant Garamond',Georgia,serif;margin:1rem 0;overflow-wrap:anywhere}
+@keyframes aparece{from{opacity:0}to{opacity:1}}
+.vuela{animation:vuela 3.5s forwards}
+@keyframes vuela{40%{opacity:1}100%{opacity:0;transform:translate(90px,-110px) rotate(6deg);filter:blur(3px)}}
+.diente{display:block;margin:0 auto}
+.crece{animation:crece 3.5s forwards}
+@keyframes crece{100%{transform:scale(1.5);filter:brightness(1.6) drop-shadow(0 0 28px #ff3b30)}}
+.p{position:fixed;width:5px;height:5px;border-radius:50%;pointer-events:none}
+#escena{display:flex;justify-content:center;align-items:flex-end;gap:2.5rem;min-height:170px;margin-bottom:1rem}
+#escena svg{margin:0 0 40px!important;overflow:visible}
+#escena .vela{margin:0}
+.vela.apagada{box-shadow:none}
+.vela.apagada::before{display:none}
+.quema{animation:quema 3.5s forwards}
+.sube{animation:sube 3.5s forwards}
+@keyframes quema{30%{color:var(--brasa)}100%{color:var(--brasa);opacity:0;filter:blur(9px);transform:translateY(-40px) scale(.8)}}
+@keyframes sube{30%{color:var(--oro);text-shadow:0 0 18px var(--oro)}100%{color:var(--oro);opacity:0;transform:translateY(-220px) scale(.3)}}
+#tarjeta{border:1px solid #c20f18;border-radius:200px 200px 14px 14px;padding:3.5rem 1.25rem 1.5rem;overflow-wrap:anywhere}
+.vela{position:relative;width:34px;height:74px;margin:56px auto 1.8rem;background:linear-gradient(90deg,#6e050a,#d3121b 45%,#7d070d);border-radius:5px}
+.vela::before{content:"";position:absolute;left:8px;top:-44px;width:18px;height:34px;background:radial-gradient(ellipse at 50% 70%,#ff8a7a,#e3141e 60%,#9c0710);border-radius:50% 50% 50% 50%/65% 65% 35% 35%;box-shadow:0 0 34px 12px #d3121b77;animation:llama 1.8s ease-in-out infinite alternate}
+.vela::after{content:"";position:absolute;left:16px;top:-11px;width:2px;height:11px;background:#888}
+@keyframes llama{to{transform:scale(.92,1.08) rotate(2deg)}}
+.firma{margin-top:3rem;font-size:.8rem;letter-spacing:.4em;text-transform:uppercase;opacity:.7}
+</style></head><body><main id="app" aria-live="polite"></main><footer class="firma">Código Skandra</footer>
+<script>
+const app=document.getElementById('app'),datos=[];
+const pasos=[
+{t:'Agradecer',p:'Tres cosas de este año que quieres honrar.',h:'Agradezco…',c:'vuela',b:'Guardar mi gratitud',fin:'Esto ya es tuyo. Nadie te lo quita.'},
+{t:'Soltar',p:'Tres cosas que no van contigo al próximo año.',h:'Suelto…',b:'Entregarlo al fuego',c:'quema',fin:'Ya no tienes que cargarlo.'},
+{t:'Llamar',p:'Tres cosas que quieres que lleguen. Nómbralas como si ya vinieran en camino.',h:'Llamo…',b:'Enviarlo al cielo',c:'sube',fin:'Ya lo nombraste. Ahora camina hacia ello.'}];
+const DRAGON='<svg width="120" height="84" viewBox="0 0 120 84" role="img" aria-label="Pequeño dragón con una llama" style="display:block;margin:0 auto .8rem"><g fill="#c20f18"><path d="M40 46 L24 12 Q38 22 44 18 Q46 30 58 28 Q56 38 60 46 Z"/><path d="M62 30 Q66 18 78 20 L92 28 Q96 32 90 35 L78 36 Q74 44 70 52 Q70 68 52 68 Q34 68 30 58 Q22 70 6 62 Q18 62 24 52 Q30 40 46 42 Q58 44 62 30 Z"/><path d="M68 22 L62 8 L76 20 Z"/><path d="M44 64 h8 v10 h-8 Z M62 62 h7 v12 h-7 Z"/></g><circle cx="78" cy="26" r="2" fill="#fff"/><path class="llamita" style="animation:aparece .5s ease-in-out infinite alternate" d="M94 33 Q106 24 110 30 Q114 28 118 24 Q120 38 108 40 Q100 41 94 33 Z" fill="#ff5a36"/></svg>';
+function encender(b){b.disabled=true;const e=app.querySelector('#escena');e.insertAdjacentHTML('beforeend','<div class="vela apagada"></div>');
+const v=e.querySelector('.vela'),a=e.querySelector('.llamita').getBoundingClientRect(),z=v.getBoundingClientRect(),dx=z.left+z.width/2-a.left,dy=z.top-22-(a.top+a.height/2);
+for(let k=0;k<60;k++){const c=document.createElement('i'),col=['#ff3b30','#ff8a00','#ffd36b'][k%3];c.className='p';c.style.cssText=`left:${a.left}px;top:${a.top+a.height/2}px;width:9px;height:9px;background:${col};box-shadow:0 0 10px ${col};opacity:0`;document.body.append(c);
+c.animate([{opacity:1,transform:'translate(0,0) scale(.6)'},{opacity:.2,transform:`translate(${dx+Math.random()*10-5}px,${dy+Math.random()*16-8}px) scale(1.2)`}],{duration:600,delay:300+k*20}).onfinish=()=>c.remove()}
+setTimeout(()=>v.classList.remove('apagada'),1400);setTimeout(()=>paso(0),3200)}
+function ver(html){app.innerHTML=html;scrollTo(0,0)}
+function inicio(){document.querySelector('footer').hidden=false;datos.length=0;ver('<div id="escena">'+DRAGON+'</div><h1>Cierra tu año</h1><p>Un ritual de unos minutos: agradece, suelta y llama. Respira hondo antes de empezar.</p><p>Lo que escribas no se guarda. Solo contamos visitas, de forma anónima.</p><button onclick="encender(this)">Encender la vela</button>')}
+function paso(i){const s=pasos[i];ver(`<h2>${s.t}</h2><p>${s.p}</p><form>${[1,2,3].map(n=>`<input maxlength="80" aria-label="${s.t} ${n}" placeholder="${s.h}">`).join('')}<button>${s.b}</button></form>`);
+app.querySelector('form').onsubmit=e=>{e.preventDefault();const v=[...app.querySelectorAll('input')].map(x=>x.value.trim()).filter(Boolean);if(!v.length){app.querySelector('input').focus();return}datos[i]=v;rito(i)}}
+function rito(i){const s=pasos[i];ver(`<h2>${s.t}</h2><div id="w"></div><p id="f"></p>`);
+const w=app.querySelector('#w');datos[i].forEach(t=>{const d=document.createElement('p');d.className='palabra '+(s.c||'');d.textContent=t;w.append(d)});efecto(i);
+setTimeout(()=>{app.querySelector('#f').textContent=s.fin;const b=document.createElement('button');b.textContent=i<2?'Continuar':'Un último deseo';b.onclick=()=>i<2?paso(i+1):deseo();app.append(b)},s.c?3600:900)}
+function deseo(){ver('<p class="palabra verso">Estamos cerrando 2026, y este deseo te estaba buscando.</p><p class="palabra verso">Que lo que decidas vivir en 2027 despliegue, pleno y abundante, todo lo bueno y poderoso que hay en ti.</p><p class="palabra verso">Que nada te impida celebrarlo.</p>');
+const v=[...app.querySelectorAll('.verso')];v.forEach((l,i)=>l.style.animation=`aparece 2s ${1+i*4}s both`);
+setTimeout(()=>{const b=document.createElement('button');b.textContent='Lo deseo';app.append(b);b.onclick=()=>{b.remove();v.forEach(l=>{l.style.animation='';l.classList.add('sube')});setTimeout(final,3600)}},11500)}
+function chispas(el,n,dx,dy,colores){const r=el.getBoundingClientRect();for(let k=0;k<n;k++){const c=document.createElement('i');c.className='p';c.style.left=r.left+Math.random()*r.width+'px';c.style.top=r.top+Math.random()*r.height+'px';c.style.background=colores[k%colores.length];c.style.boxShadow='0 0 8px '+colores[k%colores.length];c.style.opacity=0;document.body.append(c);
+c.animate([{opacity:0,transform:'translate(0,0)'},{opacity:1,offset:.2},{opacity:0,transform:`translate(${dx+(Math.random()-.5)*120}px,${dy-Math.random()*120}px)`}],{duration:1600+Math.random()*1400,delay:Math.random()*900}).onfinish=()=>c.remove()}}
+function efecto(i){const w=app.querySelector('#w');
+if(i===0){let h='';for(let k=0;k<28;k++){const a=k*Math.PI*2/28,l=k%2?34:44,x=60+Math.cos(a)*l,y=50+Math.sin(a)*l;h+=`<path d="M60 50L${x} ${y}" stroke="#d3121b"/><circle cx="${x}" cy="${y}" r="2.5" fill="#ff3b30"/>`}
+w.insertAdjacentHTML('beforebegin',`<svg class="diente" width="120" height="160" viewBox="0 0 120 160" aria-hidden="true"><path d="M60 50Q52 110 62 160" stroke="#7d070d" stroke-width="2" fill="none"/>${h}</svg>`);chispas(app.querySelector('.diente'),60,160,-60,['#ff3b30','#d3121b','#fff'])}
+if(i===1){w.querySelectorAll('.palabra').forEach(p=>chispas(p,45,0,-90,['#ff8a00','#ff3b30','#ffd36b','#777']))}
+if(i===2){w.insertAdjacentHTML('beforebegin','<div class="vela crece"></div>');w.style.marginTop='1rem'}}
+function final(){window.goatcounter&&window.goatcounter.count&&window.goatcounter.count({path:'ritual-completo',title:'Ritual completo',event:true});ver('<div id="tarjeta">'+DRAGON.replace(/<path class="llamita".*?\/>/,'')+'<h2>Mi cierre de año</h2></div><p>Toma captura para conservarlo.</p><button onclick="inicio()">Empezar de nuevo</button>');
+const c=app.querySelector('#tarjeta');[[0,'Agradezco'],[2,'Llamo']].forEach(([i,n])=>{const h=document.createElement('h3');h.textContent=n;const u=document.createElement('ul');datos[i].forEach(t=>{const l=document.createElement('li');l.textContent=t;u.append(l)});c.append(h,u)});
+const p=document.createElement('p');p.textContent='Y lo que solté, ya es ceniza.';c.append(p);const k=document.createElement('p');k.className='firma';k.textContent='Código Skandra';c.append(k);document.querySelector('footer').hidden=true}
+inicio();
+</script><script data-goatcounter="https://skandra.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+</body></html>
